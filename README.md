@@ -1,3 +1,11 @@
+> [!IMPORTANT]  
+> This project is in maintenance mode.\
+> It currently relies on Deno 2.9.5, which is outdated, and the Deno runtime itself will be discontinued soon. ([Learn more](https://deno.com/blog/cloudflare#:~:text=we%20will%20end%20our%20development%20of%20the%20Deno%20runtime))
+> 
+> The project may be rewritten in the future, however, this version will remain open source and the license will remain the same on both the current version and any hypothetical future version.
+
+---
+
 # PVZM Backend ![v0.6.5](https://img.shields.io/badge/version-v0.6.5-darklime)
 
 > A Deno-powered backend service for [Plants vs. Zombies: MODDED](https://github.com/Plants-vs-Zombies-MODDED/game). This service provides APIs for uploading, downloading, listing, favoriting, and reporting user-created _I, Zombie_ levels.
