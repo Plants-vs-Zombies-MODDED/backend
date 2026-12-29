@@ -6,7 +6,7 @@
 
 ---
 
-# PVZM Backend ![v0.6.5](https://img.shields.io/badge/version-v0.6.5-darklime)
+# PVZM Backend ![version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FPlants-vs-Zombies-MODDED%2Fbackend%2Frefs%2Fheads%2Fmain%2Fdeno.json&query=%24.version&prefix=v&label=version&color=darklime)
 
 > A Deno-powered backend service for [Plants vs. Zombies: MODDED](https://github.com/Plants-vs-Zombies-MODDED/game). This service provides APIs for uploading, downloading, listing, favoriting, and reporting user-created _I, Zombie_ levels.
 
