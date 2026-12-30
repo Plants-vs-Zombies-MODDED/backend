@@ -1,4 +1,4 @@
-name: Lint & Format
+name: Lint
 
 on: [push]
 
@@ -6,7 +6,7 @@ permissions:
     contents: write
 
 jobs:
-    lint-and-format:
+    lint:
         runs-on: blacksmith-2vcpu-ubuntu-2404
 
         steps:
@@ -26,29 +26,9 @@ jobs:
             - name: Install dependencies
               run: npm install -g oxfmt
 
-            - name: Beautify code
+            - name: Lint code
               run: |
-                  deno lint --fix || true
-                  npx oxfmt --write . "**/*.{js,ts,md,html,css,yml}"
-
-            - name: Get commit message & author email
-              id: get_commit_message
-              run: |
-                  COMMIT_MSG=$(git log -1 --pretty=format:%s)
-                  AUTHOR_EMAIL=$(git log -1 --pretty=format:%ae)
-                  echo "message=$COMMIT_MSG" >> $GITHUB_OUTPUT
-                  echo "author_email=$AUTHOR_EMAIL" >> $GITHUB_OUTPUT
-
-            - name: Commit changes
-              run: |
-                  git config user.name github-actions
-                  git config user.email github-actions@github.com
-                  git add .
-                  git commit -m "Format \"${{ steps.get_commit_message.outputs.message }}\"
-                  Original commit: https://github.com/${{ github.repository }}/commit/${{ github.sha }}
-                  
-                  Co-authored-by: ${{ github.actor }} <${{ steps.get_commit_message.outputs.author_email }}>" || exit 0
-                  git push
+                  deno lint
 
     mirror:
         runs-on: blacksmith-2vcpu-ubuntu-2404
