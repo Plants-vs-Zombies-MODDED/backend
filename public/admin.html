@@ -241,7 +241,10 @@
 				const tokenActionRaw = (urlParams.get("action") || "").trim();
 				const tokenAction = tokenActionRaw.toLowerCase();
 				const tokenLevelId = parseInt((urlParams.get("level") || "").trim(), 10);
-				const hasTokenFlowParams = Boolean(oneTimeToken) && (tokenAction === "edit" || tokenAction === "delete") && Number.isFinite(tokenLevelId);
+				const hasTokenFlowParams =
+					Boolean(oneTimeToken) &&
+					(tokenAction === "edit" || tokenAction === "delete") &&
+					Number.isFinite(tokenLevelId);
 
 				function closeWindowAfterTokenAction(levelId) {
 					if (!oneTimeToken) return false;
@@ -252,6 +255,12 @@
 						// some browsers block window.close() unless opened by script.
 					}
 					return true;
+				}
+
+				function escapeHtml(str) {
+					const div = document.createElement("div");
+					div.textContent = str;
+					return div.innerHTML;
 				}
 
 				function showAuthedUI(user) {
@@ -505,8 +514,8 @@
 
 						tr.innerHTML = `
 					<td>${level.id}</td>
-					<td>${level.name}</td>
-					<td>${level.author}</td>
+					<td>${escapeHtml(level.name)}</td>
+					<td>${escapeHtml(level.name)}</td>
 					<td>${formattedDate}</td>
 					<td>
 						<div class="stats">
@@ -559,7 +568,8 @@
 						document.getElementById("editAuthor").value = level.author;
 						document.getElementById("editSun").value = level.sun;
 						document.getElementById("editIsWater").checked = level.is_water === 1;
-						document.getElementById("editDifficulty").value = level.difficulty === null || level.difficulty === undefined ? "" : level.difficulty;
+						document.getElementById("editDifficulty").value =
+							level.difficulty === null || level.difficulty === undefined ? "" : level.difficulty;
 						document.getElementById("editFavorites").value = level.favorites;
 						document.getElementById("editPlays").value = level.plays;
 
